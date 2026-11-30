@@ -158,6 +158,18 @@ class SeedVerifierTests(unittest.TestCase):
             with self.assertRaisesRegex(ManifestError, "duplicate JSON key"):
                 parse_canonical_manifest(duplicate)
 
+    def test_integer_index_like_object_keys_use_ascii_lexicographic_order(self):
+        fixture_path = Path(__file__).parent / "fixtures" / "seed-v1-object-key-order-known-answer.json"
+        fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
+        source = fixture["canonical_manifest"]
+        manifest = parse_canonical_manifest(source)
+        self.assertEqual(commitment_sha256(manifest), fixture["sha256"])
+        self.assertIn(
+            '"state":{"0":"zero","01":"leading-zero","10":"ten","2":"two",'
+            '"4294967294":"last-array-index","4294967295":"not-array-index"',
+            source,
+        )
+
     def test_report_states_actual_scope(self):
         report = verification_report(BASE)
         self.assertEqual(report["status"], "PASS")
