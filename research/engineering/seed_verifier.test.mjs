@@ -15,6 +15,8 @@ const unicodeFixture = JSON.parse(await readFile(unicodeFixturePath, 'utf8'));
 const mutableManifest = () => JSON.parse(fixture.canonical_manifest);
 const generatedFixturePath = fileURLToPath(new URL('./fixtures/seed-v1-generated-known-answers.json', import.meta.url));
 const generatedFixture = JSON.parse(await readFile(generatedFixturePath, 'utf8'));
+const keyOrderFixturePath = fileURLToPath(new URL('./fixtures/seed-v1-object-key-order-known-answer.json', import.meta.url));
+const keyOrderFixture = JSON.parse(await readFile(keyOrderFixturePath, 'utf8'));
 
 test('1000 generated cross-runtime vectors and malformed near-neighbours', () => {
   assert.equal(generatedFixture.fixture_version, 'dualis.seed.generated-known-answers.v1');
@@ -34,6 +36,15 @@ test('1000 generated cross-runtime vectors and malformed near-neighbours', () =>
     const duplicate = source.replace(modelId, '"model_id":"duplicate",' + modelId);
     assert.throws(() => verifyCanonicalManifest(duplicate), /not canonical JSON/);
   }
+});
+
+test('integer-index-like object keys use ASCII lexicographic order', () => {
+  assert.equal(keyOrderFixture.fixture_version, 'dualis.seed.object-key-order-known-answer.v1');
+  const source = keyOrderFixture.canonical_manifest;
+  assert.equal(canonicalizeManifest(JSON.parse(source)), source);
+  const report = verifyCanonicalManifest(source);
+  assert.equal(report.canonical_sha256, keyOrderFixture.sha256);
+  assert.ok(source.includes('"state":{"0":"zero","01":"leading-zero","10":"ten","2":"two","4294967294":"last-array-index","4294967295":"not-array-index"'));
 });
 
 test('Python-compatible shared known-answer vector', () => {
