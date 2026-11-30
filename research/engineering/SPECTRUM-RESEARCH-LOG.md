@@ -348,3 +348,105 @@ Do not rewrite earlier conclusions to make a new result look inevitable. Append 
 - **Vercel [M]:** both preview status contexts SUCCESS on `ac93dd8`.
 - **Cloudflare Workers [U]:** the newest build for `ac93dd8` was IN PROGRESS (build `f3472527-4da5-4523-8178-78ecc326b440`) at this check. The last completed Worker result remained FAILED for `be6d384` (build `42dafb58-5004-45e3-9753-ab20ee492f3d`). Do not infer a successful Worker preview until the new build reaches a terminal state.
 - **PR:** #109 remains draft/open. No merge, production promotion, DNS or live-server change, or external actuation.
+
+
+### Wave 13 — Canonical key-order correction and cross-domain evidence refresh
+
+- **Date:** 2026-11-30 (UTC)
+- **Research branch:** `research/diamond-floor-recursion-v1`
+- **Draft PR:** #109, OPEN / DRAFT / UNMERGED
+- **Implementation head at this entry:** `0cf21a0ca3ab66d205bcaf36b31b2684ee64f78c`
+- **Current main head at comparison:** `078222f5e8cafe0eecaeefb64bce62741a892a9e` (2026-11-18)
+- **Disposition:** computation correction implemented and CI-verified for the checked-in profile tests; physics precision implementation, energy measurement, distributed consensus, and physical control remain unestablished.
+
+#### 1. Repository, review, and CI state [M]
+
+- PR #109 remains open, draft, unmerged, and mergeable according to the GitHub PR metadata. It has 54 commits and 16 changed files. No submitted reviews or inline review threads were returned.
+- The branch is **54 commits ahead and 416 commits behind** current `main`; the merge base is `2e74c7790cc5af801e7324cfba7f1ac12b84fd5b`. The PR is therefore materially stale relative to its base even though GitHub currently reports `mergeable=true`. No rebase, merge, or base-branch update was attempted.
+- The public branch metadata reports `main` as unprotected, with required status-check enforcement off. This is a governance observation, not an authorization to change repository policy.
+- **Fresh research CI [M]:** run `46448373057` completed successfully on this exact head. All four matrix jobs passed: Python 3.12 + Node 20; Python 3.12 + Node 22; Python 3.13 + Node 20; Python 3.13 + Node 22. Every job passed generated-fixture verification, analytic hydrogen tests, strict Python seed tests, and independent Node seed tests.
+- **Other GitHub CI [M]:** Iris authorize `46448373064`, Iris/Trinity gauntlet `46448373180`, static i18n `46448373147`, symplectic invariant tests `46448373251`, and Elite CI `46448373150` all completed successfully. The live Trinity edge verification job was **SKIPPED**, not passed.
+- **Preview status [M]:** both Vercel branch-preview contexts were SUCCESS on the head. These are preview integrations, not production deployment.
+- **Retired workflow [F / NOT ACTIONABLE]:** Pinata workflow run `46448351954` failed with no jobs. The checked-in workflow is explicitly marked RETIRED (2026-10-02), is limited to manual dispatch, and says not to auto-reenable. It was not modified or re-enabled.
+- **Cloudflare Worker [U]:** no current Worker status context or build log was exposed for head `0cf21a0`. The last recorded Worker failure remains the 2026-11-09 failure for build `42dafb58-5004-45e3-9753-ab20ee492f3d` on an earlier log-only commit. Do not infer a current failure or success from that historical result. A fresh Cloudflare dashboard result is still needed.
+
+#### 2. Computation — numeric-index object-key ordering [D/M/F]
+
+- **Question:** does the Node verifier preserve the profile's recursively sorted ASCII key order when object keys resemble ECMAScript array indices?
+- **Prior implementation defect [F]:** `seed_verifier.mjs` recursively constructed a sorted object and then passed it to `JSON.stringify`. ECMAScript property enumeration places array-index keys in numeric order before other string keys. Therefore the final serialization can undo the profile's lexicographic key order even though the intermediate key array was sorted.
+- **Minimal accepted-key boundary:** `"0"`, `"01"`, `"2"`, `"10"`, `"4294967294"` (last array-index key), and `"4294967295"` (not an array-index key). The probe is nested to ensure recursion.
+- **Correction [D]:** Node now sorts the key list and emits each key/value member directly; `JSON.stringify` is used for primitive serialization, not for a reconstructed object. This follows the direct-member serialization pattern shown in RFC 8785 Appendix A, while the DualisCapax profile remains a narrower project-specific profile and is **not** claimed to be RFC 8785/JCS.
+- **Checked-in known-answer fixture [M]:** `research/engineering/fixtures/seed-v1-object-key-order-known-answer.json`; canonical SHA-256 is `1fb2824f5bdc621b4ec00cf2891973c71dae0e395c61501751a6764d74a92261`. Python and Node tests both load the same source and assert the same digest.
+- **Local independent reproduction [M]:** Python 3.13.5 and Node 22.16.0 each reproduced the known-answer digest. An expanded local 1,000-case scratch corpus containing the same numeric-index probe in every manifest produced 1,000/1,000 mismatches with the old object-rebuild + `JSON.stringify` algorithm and 0/1,000 mismatches with the direct writer. That expanded scratch corpus was not committed; the smaller explicit known-answer fixture is the checked-in regression test.
+- **CI result [M]:** the new Python and Node edge-case tests passed in all four research matrix jobs. The original 1,000 generated vectors remain useful, but their `kNN` keys did not previously exercise this ECMAScript index-key boundary; the new fixture closes that specific coverage hole.
+- **Files changed:** `seed_verifier.mjs`, `seed_verifier.test.mjs`, `test_seed_verifier.py`, `CANONICAL-SEED-PROFILE.md`, `.github/workflows/hydrogen-reference-tests.yml`, and the new object-key known-answer fixture.
+- **Commit references:** fixture `cc4d27a7c6013d0c2391716f8a919f878005ecb7`; Node serializer `d71b5ee2e70d77fe8b4d8ec330a74439c5ec1f66`; Node test `e694bc8e5856a05ea65c619be1c965b875f18056`; Python test `19a84131ca8f471529705f5b0acb4058ca08085d`; profile `c10928a8df7f8181d5a5d67538549ede7444480b`; workflow `0cf21a0ca3ab66d205bcaf36b31b2684ee64f78c`.
+- **Limit:** this is agreement for the explicitly declared profile and test corpus. It is not proof for arbitrary JSON, arbitrary parser implementations, floating-point values, non-ASCII object keys, or all possible runtimes. Duplicate-key rejection remains based on canonical-byte comparison in Node; Python also rejects duplicate keys at parse time.
+
+#### 3. Physics — new hydrogen spectroscopy references [E/M/D]
+
+- **Reference-data state [M]:** NIST Atomic Spectra Database remains version 5.12 with data content last updated November 2024. NIST's currently recommended constants remain the 2022 CODATA adjustment; NIST identifies the 2026 adjustment as the next scheduled update, with qualifying data publication/preprint cutoff at 2026-12-31.
+- **New measurement [M]:** Maisenbacher et al., *Nature* 650 (published online 2026-02-11), measured the atomic-hydrogen 2S–6P transition at `730,690,248,610.79(48) kHz`, extracting `r_p = 0.8406(15) fm`. With the stated Standard Model prediction `730,690,248,610.79(23) kHz`, the paper reports a 0.7-ppt test of the Standard Model and a 0.5-ppm test of bound-state QED.
+- **Model decomposition [E/D]:** the paper explicitly separates the hydrogen energy expression into a Dirac term, a bound-state QED term (including self-energy and vacuum polarization), and a leading nuclear-size correction. This is a better-defined correction architecture than treating the prior nonrelativistic residual as one undifferentiated error.
+- **Independent measurement [M]:** Bullis et al., *Physical Review Letters* 136, 123001 (published 2026-03-23), report 2S–nS transitions for n=8, 9, 10 with fractional uncertainty approximately `2.6 × 10^-12`; their combined extraction gives `r_p = 0.8433(31) fm` and `cR∞ = 3,289,841,960,252.9(9.7) kHz`, reported as consistent with CODATA 2022.
+- **Interpretation:** these are precision spectroscopy measurements and theory comparisons from published experiments, not measurements performed by this project. They show that the current `hydrogen_reference.py` nonrelativistic Coulomb helper is a baseline only; it cannot reproduce these precision results without Dirac, QED, recoil, and finite-size terms and their uncertainty/covariance treatment.
+- **No overclaim:** no full Dirac/QED implementation, fit, or independent reproduction was completed in this wave. No proton-radius result is adopted as a DualisCapax parameter.
+
+#### 4. Mathematics and Floor/Ceiling status [D/H/U]
+
+- The generic model tuple `(state, rules, interactions, observables, invariants, limits)` remains a software schema, not a structure-preserving map between hydrogen, Earth's interior, planetary dynamics, or the protocol.
+- The mathematical invariant workflow passed CI, but that pass applies to its repository test target only; it does not establish a cross-domain invariant or the identity of the two Floor formulations.
+- F1 (material Floor) and F2 (law-of-four Floor) remain distinct formulations with identity unresolved in the previously recorded D6 corpus finding. The span candidate remains hypothesis-grade. No domain/codomain, units, invariant-preserving map, hold-out prediction, or falsifier has been supplied that establishes a Diamond Ceiling.
+- Diamond's material properties remain physical facts in their own domain; the architectural “Diamond Floor” remains an analogy unless a mapping is defined and survives an independent test.
+
+#### 5. Energy and metrology [E/U]
+
+- No physical meter, calibration certificate, instrument identity, recorded process interval, energy balance, uncertainty budget, or end-to-end measurement traceability chain was added or verified.
+- No value was assigned to eFuse `E` or `peg_ratio_E`; no energy peg is claimed.
+- NIST's policy is explicit that traceability is a property of a measurement result, not merely an instrument, and that traceability alone does not guarantee fitness for purpose. A future pilot must document the measurand, method, calibration chain, uncertainty propagation, time interval, and process output.
+
+#### 6. Distributed systems [E/U]
+
+- FLP remains an established theoretical boundary: deterministic consensus cannot guarantee termination in every fully asynchronous execution with even one crash-faulty process under the paper's model.
+- No new node-to-node protocol, quorum implementation, independent replica, network fault injection, partition/recovery test, durable ordering test, or crash-replay test was added.
+- The canonical hash fixture verifies deterministic bytes and digest agreement for a fixed input. It does not establish distributed agreement, event ordering, authorization, liveness, or consensus.
+
+#### 7. Real-world control and safety [E/U]
+
+- **New primary source [E]:** NIST SP 800-82 Rev. 4 Initial Public Draft was published 2026-09-21; its public-comment deadline is 2026-11-30. The draft expands OT coverage to building automation, water/wastewater, food/agriculture, freight rail, maritime, IIoT and cloud convergence, and reorganizes guidance around NIST CSF 2.0.
+- **Safety architecture:** the draft describes safety instrumented systems as a separate risk-reduction layer and notes that SIS independence from the basic process control system is intended to prevent a BPCS failure from impairing SIS function. Human oversight remains essential for many safety-critical operations.
+- **Authority and emergency access:** the draft recommends separation of the approver and implementor for account changes and dual approval for higher-privilege accounts. It also warns that emergency credential-entry delays can impede operator response. This is not a basis for adding a universal approval delay to time-critical safety actions; emergency response paths and their independent safeguards must be engineered separately.
+- **Time and evidence:** the draft states that clock drift or loss of synchronization can corrupt event correlation and reconstruction; it discusses common time across OT devices and authenticated NTP / secure PTP where time spoofing is a risk.
+- **Resilience:** the draft recommends graceful degradation, potentially from automation to manual modes, architecture-level redundancy, analog backups where safe, and out-of-band management.
+- **Research implication:** a future control study should begin with recorded, read-only historian data and a disabled actuator path. It should measure input freshness, timestamp uncertainty, sensor calibration, baseline process performance, safe-state handling, and operator handoff. It must not place a cloud or protocol decision layer in the safety instrumented function or replace the independent safety layer.
+- **Status:** no plant, sensor inventory, calibration record, hazard analysis, state-space model, controller, or actuator interface was selected or connected. No external system was actuated. No NIST comment was submitted in this research run.
+
+#### 8. Failures, assumptions, and uncertainties
+
+- **Failure preserved [F]:** the previous Node canonicalizer did not satisfy the profile's lexicographic object-key ordering for integer-index-like ASCII keys. The new regression fixture and direct writer correct the observed defect.
+- **Assumptions:** ASCII object keys; safe integers only; valid Unicode scalar string values; compact UTF-8 JSON; recursive lexicographic key ordering; array order preserved; no user-supplied code executed.
+- **Uncertainties:** branch integration against 416 newer base commits; current Cloudflare Worker preview status and root cause; precision hydrogen corrections and covariance; formal Floor identity / Ceiling mapping; physical energy metrology; distributed failure model and liveness; plant observability and safety.
+- **Safety boundary:** no merge, deployment, DNS change, live-server change, production promotion, NIST submission, secret provisioning, or actuator/external-system write was performed.
+
+#### 9. Next falsifiable question and exact actions
+
+- **Next falsifiable physics question:** can an independently implemented hydrogen calculation, using fixed CODATA 2022 inputs and the published proton-radius input, reproduce the 2026 2S–6P measured transition and its stated uncertainty after separately accounting for Dirac, bound-state QED, finite nuclear size, recoil, and correlated uncertainties—without fitting to that same transition?
+- **Next actions:**
+  1. Preserve the current nonrelativistic helper as the baseline and implement a separate precision-reference module; do not silently expand the old helper's scope.
+  2. Build an independent correction-term ledger from the Nature paper's equation, references, and supplementary data; document units, constants, covariance, and every omitted term before coding.
+  3. Add known-answer tests for the 2S–6P transition and the independent 2S–nS results; require parameter-free prediction and propagated uncertainty.
+  4. Expand the generated 1,000-vector corpus so integer-index-like keys are generated rather than only relying on the dedicated edge fixture; retain the fixed known-answer fixture as a small diagnostic.
+  5. Perform a non-mutating audit of the 416-commit main-branch delta and produce a conflict/rebase plan before any branch-base update.
+  6. Obtain the current Cloudflare Worker build record and logs before diagnosing or changing integration configuration.
+  7. Specify a read-only, no-actuation plant replay only after a concrete plant, data provenance, calibration chain, safety boundary, and baseline are available.
+- **Current status:** **CANONICAL KEY-ORDER FIX PASS IN LOCAL REPRODUCTION AND FOUR-WAY RESEARCH CI**; **HYDROGEN PRECISION MODEL NOT IMPLEMENTED**; **DIAMOND CEILING NOT ESTABLISHED**; **ENERGY / DISTRIBUTED CONSENSUS / REAL-WORLD CONTROL NOT ESTABLISHED**; **PR INTEGRATION BLOCKED BY 416-COMMIT BASE DIVERGENCE AND UNRESOLVED WORKER STATUS**.
+
+**Primary sources**
+1. NIST Atomic Spectra Database v5.12: https://www.nist.gov/pml/atomic-spectra-database
+2. NIST CODATA 2022 constants and adjustment status: https://physics.nist.gov/constants/
+3. Maisenbacher et al., “Sub-part-per-trillion test of the Standard Model with atomic hydrogen,” *Nature* 650 (2026), DOI: https://doi.org/10.1038/s41586-026-10124-3
+4. Bullis et al., “Precision Spectroscopy of 2S-nS Transitions in Atomic Hydrogen: A Determination of the Proton Charge Radius,” *Physical Review Letters* 136, 123001 (2026), DOI: https://doi.org/10.1103/lgl2-6cb8
+5. NIST SP 800-82 Rev. 4 Initial Public Draft, DOI: https://doi.org/10.6028/NIST.SP.800-82r4.ipd
+6. NIST, Metrological Traceability: Frequently Asked Questions and NIST Policy: https://www.nist.gov/metrology/metrological-traceability
+7. RFC 8785, JSON Canonicalization Scheme, especially Appendix A: https://www.rfc-editor.org/rfc/rfc8785.html
+8. Fischer, Lynch, and Paterson, “Impossibility of Distributed Consensus with One Faulty Process,” *Journal of the ACM* 32(2), 374–382 (1985), DOI: https://doi.org/10.1145/3149.214121
