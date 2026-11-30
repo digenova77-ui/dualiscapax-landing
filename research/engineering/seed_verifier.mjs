@@ -58,19 +58,25 @@ function validatePortableValue(value, path = '$') {
   throw new ManifestError('unsupported JSON value at ' + path);
 }
 
-function sortDeep(value) {
-  if (Array.isArray(value)) return value.map(sortDeep);
-  if (value !== null && typeof value === 'object') {
-    const sorted = Object.create(null);
-    for (const key of Object.keys(value).sort()) sorted[key] = sortDeep(value[key]);
-    return sorted;
+function canonicalizeValue(value) {
+  if (Array.isArray(value)) {
+    return '[' + value.map(canonicalizeValue).join(',') + ']';
   }
-  return value;
+  if (value !== null && typeof value === 'object') {
+    // Emit sorted members directly. Rebuilding a sorted object and passing it
+    // to JSON.stringify is not safe: ECMAScript enumerates integer-index keys
+    // numerically, which can undo the required ASCII lexicographic ordering.
+    const members = Object.keys(value).sort().map(
+      (key) => JSON.stringify(key) + ':' + canonicalizeValue(value[key]),
+    );
+    return '{' + members.join(',') + '}';
+  }
+  return JSON.stringify(value);
 }
 
 export function canonicalizeManifest(manifest) {
   validatePortableValue(manifest);
-  return JSON.stringify(sortDeep(manifest));
+  return canonicalizeValue(manifest);
 }
 
 export function validateManifest(manifest) {
