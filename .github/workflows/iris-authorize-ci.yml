@@ -31,7 +31,7 @@ jobs:
 
       # Node is required for the staging verifier and the regression suite.
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "20"
 
