@@ -450,3 +450,67 @@ Do not rewrite earlier conclusions to make a new result look inevitable. Append 
 6. NIST, Metrological Traceability: Frequently Asked Questions and NIST Policy: https://www.nist.gov/metrology/metrological-traceability
 7. RFC 8785, JSON Canonicalization Scheme, especially Appendix A: https://www.rfc-editor.org/rfc/rfc8785.html
 8. Fischer, Lynch, and Paterson, “Impossibility of Distributed Consensus with One Faulty Process,” *Journal of the ACM* 32(2), 374–382 (1985), DOI: https://doi.org/10.1145/3149.214121
+
+
+---
+
+## Wave 14 — 2026-12-07 — current-state audit and new molecular-hydrogen reference
+
+### Evidence labels
+- **[OBSERVED / REPOSITORY]** GitHub PR #109 remains OPEN, DRAFT, UNMERGED. Head is `6f525b9ed569bf98da8be216b698d2f2e8d5d27a`; base is `main`.
+- **[OBSERVED / CI]** On the exact PR head, pull-request workflow runs dated 2026-11-30 completed: Research reference tests `46448896358` PASS; Iris/Trinity `46448896710` PASS; Iris authorize `46448896838` PASS; Static i18n `46448896342` PASS; Symplectic invariants `46448896299` PASS; Elite CI `46448896591` PASS. No fresh run was found for the PR head after those runs. Live Trinity edge verification remains SKIPPED as recorded in the PR body. Push-triggered retired Pinata workflow `46448881947` FAILED; its workflow is explicitly retired and no jobs were reported. The combined commit status exposes two Vercel contexts, both SUCCESS.
+- **[OBSERVED / INTEGRATION]** A fresh GitHub compare on 2026-12-07 reports research branch `55` commits ahead and `416` behind `main`; merge base `2e74c7790cc5af801e7324cfba7f1ac12b84fd5b`; current main head `078222f5e8cafe0eecaeefb64bce62741a892a9e`. Compare status is DIVERGED. The compare lists the 16 PR files as additions relative to the merge base. This is not a conflict-resolution or compatibility proof.
+- **[OBSERVED / IMPLEMENTATION]** The branch canonical seed profile explicitly restricts keys to ASCII and numbers to safe integers, and explicitly disclaims RFC 8785/JCS compliance. The integer-index-like key regression fixture remains present. Fixture blob SHA: `ec6e5e5a9ece8ea3a06cf7c0d24c5fb4414675aa`; fixture's declared canonical-manifest digest: `1fb2824f5bdc621b4ec00cf2891973c71dae0e395c61501751a6764d74a92261`. No implementation code was changed in this wave; the last known implementation code head remains `0cf21a0ca3ab66d205bcaf36b31b2684ee64f78c`, with log-only branch head `6f525b9ed569bf98da8be216b698d2f2e8d5d27a`.
+- **[MEASURED / PEER-REVIEWED PHYSICS]** Doran et al., *Physical Review X* 16(4), 041032 (2026), DOI 10.1103/42c4-pc1s, reports 15 precision transition-frequency measurements in para-H2 and a global network analysis of 45 historical para-/ortho-H2 energy intervals. The reported para-H2 ground-state ionization energy is 124417.4911573(58) cm^-1 and the N=0 dissociation energy is 36118.0696646(58) cm^-1; the authors state an equivalent accuracy of 175 kHz and derive a 540 kHz upper bound on putative beyond-Standard-Model contributions to the para-/ortho-H2 energy difference. VU Amsterdam's publication record labels the article peer-reviewed, early online 2026-11-05, published December 2026. Source: https://doi.org/10.1103/42c4-pc1s and https://research.vu.nl/en/publications/ionization-and-dissociation-energies-of-molecular-hydrogen/
+- **[MEASURED / PEER-REVIEWED PHYSICS]** The 2026 atomic-hydrogen 2S-6P measurement remains a distinct reference (Maisenbacher et al., Nature 650, DOI 10.1038/s41586-026-10124-3). Do not conflate atomic H transition frequencies with molecular H2 ionization/dissociation energies.
+- **[DERIVED / RESEARCH DIRECTION]** The H2 result supplies an independent molecular benchmark family for testing a separately implemented nonadiabatic, relativistic, QED, and finite-nuclear-size correction ledger. It does not validate the existing one-electron nonrelativistic hydrogen helper; H2 is a two-electron molecule with additional molecular and nuclear-motion structure.
+- **[ESTABLISHED / MATHEMATICAL BOUNDARY]** The existing symplectic invariant tests establish only their coded invariants under their tested assumptions. No parameter-free map between the Floor formulations, hydrogen, Earth, planetary dynamics, or the protocol has been specified. No Diamond Ceiling theorem or physical correspondence is established.
+- **[ESTABLISHED / DISTRIBUTED-SYSTEMS BOUNDARY]** The FLP impossibility result remains a boundary for fully asynchronous message passing with crash failures. No new quorum, partition, durable-ordering, recovery, or liveness experiment was run in this wave. The repository CI results above do not establish distributed consensus.
+- **[METROLOGY / ENERGY]** No new physical energy measurements, meter calibration certificates, traceability chain, uncertainty budget, or process-output reconciliation were found in the research branch. Spectroscopic transition-energy measurements are not an industrial energy meter and cannot assign the eFuse energy peg E. NIST metrological traceability guidance remains applicable: https://www.nist.gov/metrology/metrological-traceability
+- **[REAL-WORLD CONTROL / NEW GUIDANCE]** NIST SP 800-82 Rev. 4 initial public draft comment period closed 2026-11-30; it remains a draft, not a final standard. NIST IR 8546, CSF 2.0 Semiconductor Manufacturing Community Profile, Second Public Draft, was published 2026-12-02 with comments due 2027-03-04. It is voluntary, risk-based manufacturing cybersecurity guidance; it is not a validated control policy for a particular plant. Sources: https://csrc.nist.gov/pubs/sp/800/82/r4/ipd and https://csrc.nist.gov/pubs/ir/8546/2pd
+- **[ANALOGY / NOT EVIDENCE]** Diamond Floor / Diamond Ceiling language remains architectural analogy. Neither diamond material properties nor similarity among scientific diagrams establishes a common physical law.
+
+### Assumptions and scope
+- The PR head and branch ref returned by GitHub on 2026-12-07 are authoritative for this audit.
+- CI status is reported only for workflow runs attached to the exact PR head; the last available runs are dated 2026-11-30 and are not represented as freshly rerun on 2026-12-07.
+- Published values above are transcribed with the authors' stated notation; no independent recalculation of the H2 global network analysis was performed.
+- This wave was a read-only repository and literature audit plus this research-log append. No code, branch base, workflow configuration, DNS, live server, production environment, or external actuator was changed.
+
+### Results
+1. PR #109 remains draft and unmerged; branch integration is DIVERGED by 55/416 commits.
+2. Last available PR-head CI set is green for the six named workflows; the retired Pinata push workflow is failed/empty and must not be re-enabled. Vercel status contexts are green. No current Cloudflare Worker check was returned for the latest head; its state remains UNKNOWN, not PASS.
+3. Canonicalization correction remains present in code and the integer-index edge fixture; no new cross-runtime execution was performed in this wave.
+4. The newly indexed peer-reviewed H2 result provides a higher-order precision molecular reference and motivates a distinct H2 model/test module rather than extending the current atomic-H helper beyond its stated scope.
+5. NIST's new semiconductor-manufacturing profile provides a domain-specific, voluntary risk framework relevant to future OT shadow-mode planning; it does not substitute for plant-specific hazard analysis, calibration, safety case, or validation.
+
+### Failures, blockers, and unknowns
+- **BLOCKER:** 416-commit divergence requires a non-mutating file-level integration audit and explicit rebase/conflict plan before any base update.
+- **BLOCKER:** no current Cloudflare Worker result/log was available; previous Worker failure root cause remains unknown.
+- **UNKNOWN:** no new CI execution on the 2026-12-07 audit date; the 2026-11-30 results are the latest available for this head.
+- **UNKNOWN:** no independent implementation of the published H2 global network analysis or its uncertainty covariance.
+- **UNKNOWN:** no parameter-free cross-domain invariant mapping, physical Floor identity, Ceiling derivation, physical energy peg, distributed consensus proof, or real-world control pilot.
+- **NOT A FAILURE:** NIST SP 800-82r4 comment window has closed; its initial public draft remains a draft. NIST IR 8546 second public draft remains open for comment through 2027-03-04.
+
+### Commit references
+- PR branch head / prior Wave 13 log commit: `6f525b9ed569bf98da8be216b698d2f2e8d5d27a`.
+- Last known implementation code head: `0cf21a0ca3ab66d205bcaf36b31b2684ee64f78c`.
+- Canonical key-order implementation history recorded in PR body: `d71b5ee2`, `e694bc8e`, `19a84131`, `cc4d27a7`.
+- Canonical key-order fixture blob: `ec6e5e5a9ece8ea3a06cf7c0d24c5fb4414675aa`.
+- Main head: `078222f5e8cafe0eecaeefb64bce62741a892a9e`.
+- Merge base: `2e74c7790cc5af801e7324cfba7f1ac12b84fd5b`.
+
+### Next falsifiable question
+**Can a separately implemented two-electron para-H2 model, using fixed published constants and independently sourced correction terms (nonadiabatic, relativistic, QED, finite nuclear size), reproduce the reported para-H2 ionization and N=0 dissociation energies within the published uncertainty without fitting to those same target values?**
+
+### Exact next actions
+1. Retrieve the full PRX paper and supplementary material; transcribe the 15 measured transitions, 45-interval network inputs, covariance treatment, constants, and uncertainty budget into a versioned source-data manifest.
+2. Build an independent H2 calculation module; keep it separate from `hydrogen_reference.py`. Implement correction terms as individually testable contributions with units and provenance.
+3. Add parameter-free known-answer tests for both reported H2 energies and require propagated uncertainty to cover the published values; independently compare a second implementation or published high-precision calculation.
+4. Expand the generated canonicalization corpus to generate integer-index-like keys at every nesting depth, not merely test a single dedicated fixture; run all four Python/Node CI combinations again.
+5. Perform a non-mutating audit of the 416-commit delta, classify files as unchanged/superseded/conflicting/security-sensitive, and produce a conflict plan without rebasing.
+6. Obtain the current Cloudflare Worker workflow/check record and decoded job logs; do not alter integration settings until a root cause is evidenced.
+7. Specify plant-specific read-only replay requirements only after a real plant, authorized recorded dataset, calibration chain, baseline, safety constraints, and no-actuation boundary are documented.
+
+**Disposition:** **H2 PEER-REVIEWED MEASUREMENT ADDED AS A NEW INDEPENDENT REFERENCE; H2 MODEL NOT IMPLEMENTED; CANONICALIZATION FIX PRESENT BUT NOT RE-EXECUTED IN THIS WAVE; LAST AVAILABLE PR-HEAD CI PASS DATED 2026-11-30; PR INTEGRATION BLOCKED BY 416-COMMIT DIVERGENCE; CLOUDFLARE WORKER STATUS UNKNOWN; FLOOR/CEILING CORRESPONDENCE, ENERGY PEG, DISTRIBUTED CONSENSUS, AND PHYSICAL CONTROL NOT ESTABLISHED.**
+
+**Safety boundary:** no merge, deployment, DNS change, live-server change, production promotion, NIST submission, secret provisioning, or actuator/external-system write was performed.
