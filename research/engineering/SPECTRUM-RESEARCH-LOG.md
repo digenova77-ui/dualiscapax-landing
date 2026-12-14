@@ -514,3 +514,81 @@ Do not rewrite earlier conclusions to make a new result look inevitable. Append 
 **Disposition:** **H2 PEER-REVIEWED MEASUREMENT ADDED AS A NEW INDEPENDENT REFERENCE; H2 MODEL NOT IMPLEMENTED; CANONICALIZATION FIX PRESENT BUT NOT RE-EXECUTED IN THIS WAVE; LAST AVAILABLE PR-HEAD CI PASS DATED 2026-11-30; PR INTEGRATION BLOCKED BY 416-COMMIT DIVERGENCE; CLOUDFLARE WORKER STATUS UNKNOWN; FLOOR/CEILING CORRESPONDENCE, ENERGY PEG, DISTRIBUTED CONSENSUS, AND PHYSICAL CONTROL NOT ESTABLISHED.**
 
 **Safety boundary:** no merge, deployment, DNS change, live-server change, production promotion, NIST submission, secret provisioning, or actuator/external-system write was performed.
+
+
+---
+
+## Wave 15 — 2026-12-14 — current-head CI, integration census, H2 evidence and control-profile update
+
+### Evidence labels and findings
+
+- **[OBSERVED / REPOSITORY]** PR #109 remains OPEN, DRAFT, UNMERGED. Exact head: `ffecfb4efb78deba3e7a92b811221dacdd1ff656`. Base branch: `main`. PR reports 56 commits, 16 changed files, +6,919 additions, and no deletions. No review submissions or requested reviewers were returned in the PR metadata.
+- **[OBSERVED / CI — CURRENT HEAD]** GitHub Actions returned six completed successful pull-request runs attached to the exact head `ffecfb4...`: Research reference tests run `47832636325` (run number 42); Iris and Trinity test gauntlet `47832636302`; Iris authorize CI `47832636313`; Symplectic Invariant Tests `47832636329`; Static i18n validation `47832636552`; Elite CI `47832636591`. The combined commit status returned two Vercel contexts, both SUCCESS. This is a fresh current-head result, unlike the November 30-only evidence in Wave 14. Workflow-run conclusions are reported as returned; no claim is made about skipped substeps unless job/step evidence is separately retrieved.
+- **[OBSERVED / INTEGRATION]** A fresh compare of `main` against the research branch reports status DIVERGED, 56 commits ahead and 416 behind. Current main head: `078222f5e8cafe0eecaeefb64bce62741a892a9e`. Merge base: `2e74c7790cc5af801e7324cfba7f1ac12b84fd5b`. All 16 PR paths are additions relative to the merge base. This does not prove conflict-free integration with the current main tree. No rebase, merge, or base update was attempted.
+- **[OBSERVED / CANONICALIZATION CONTRACT]** The checked-in profile remains explicitly project-specific and not RFC 8785/JCS. It accepts ASCII object keys, safe-integer numbers, valid Unicode scalar string values, compact UTF-8 JSON, recursive ASCII key sorting, and order-preserving arrays. The Node serializer emits sorted members directly to avoid ECMAScript integer-index property enumeration. The dedicated numeric-index edge fixture remains in the PR. Current-head Research reference CI is green; this wave did not independently rerun the test suite outside GitHub Actions.
+- **[MEASURED / PEER-REVIEWED PHYSICS]** Doran et al., *Physical Review X* 16, 041032 (published 2026-11-05), DOI 10.1103/42c4-pc1s, reports 15 new para-H2 transition-frequency measurements and a global network analysis of 45 previously measured para-/ortho-H2 energy intervals. Reported values: para-H2 ground-state ionization energy 124417.4911573(58) cm^-1; N=0 dissociation energy 36118.0696646(58) cm^-1. The authors describe equivalent accuracy of 175 kHz and derive a 540 kHz upper bound on putative beyond-Standard-Model contributions to the para-/ortho-H2 energy difference. The article explicitly describes a redundant transition network and linear least-squares analysis of relative level energies; those fit/network details and their covariance are part of the result, not optional decoration. Sources: https://doi.org/10.1103/42c4-pc1s and https://journals.aps.org/prx/abstract/10.1103/42c4-pc1s .
+- **[DERIVED / MODELLING REQUIREMENT]** A faithful independent H2 reproduction must reconstruct the measurement network, level definitions, hyperfine/rotational reference conventions, combination differences, least-squares design matrix, covariance/weighting, and external Rydberg-state binding inputs. Simply coding two final energy constants or a standalone two-electron Hamiltonian is not an independent reproduction of the reported global experimental network. H2 must remain a separate module from the current one-electron, nonrelativistic hydrogen helper.
+- **[ESTABLISHED / MATHEMATICAL STANDARD]** RFC 8785 sorts property names by UTF-16 code units and defines ECMAScript-compatible number serialization; the repository profile is deliberately narrower and does not claim JCS compliance. Source: https://www.rfc-editor.org/rfc/rfc8785.html . No new parameter-free mapping, domain/codomain, dimensional correspondence, invariant-preserving transform, or hold-out prediction connecting Floor formulations, atomic/molecular physics, Earth, planetary dynamics, or the protocol was found. The Diamond Ceiling remains unestablished.
+- **[DISTRIBUTED SYSTEMS / DISPUTED NEW PUBLICATION]** Klianev, “Consensus in asynchrony,” *International Journal of Parallel, Emergent and Distributed Systems* (published online 2026-01-31; DOI 10.1080/17445760.2026.2621249), claims an event-based synchronization approach achieving vector agreement, termination, and one-crash tolerance, and disputes assumptions used in interpretations of FLP. This is a published research claim, not an established replacement for the FLP theorem. The abstract alone is insufficient to validate the model, assumptions, algorithm, proof, or experiments. Treat as **DISPUTED / REQUIRES INDEPENDENT REVIEW**, not as a refutation or accepted resolution. Source: https://doi.org/10.1080/17445760.2026.2621249 . Next review must formalize its exact failure model, synchrony/event assumptions, agreement definition, admissible executions, and termination proof, then independently model-check counterexamples.
+- **[ENERGY / METROLOGY]** No physical energy meter readings, calibration records, measurement interval, process-output reconciliation, uncertainty budget, or traceability chain were added or verified. The spectroscopic H2 energy results are not an industrial energy measurement and do not assign eFuse E. NIST traceability policy remains the relevant boundary: https://www.nist.gov/metrology/metrological-traceability .
+- **[REAL-WORLD CONTROL / UPDATED PRIMARY SOURCE]** NIST IR 8546, CSF 2.0 Semiconductor Manufacturing Community Profile, Second Public Draft, was published 2026-12-02; public comments are due 2027-03-04. NIST describes it as voluntary, risk-based, and supplementary to existing standards and organizational practices, not a replacement. The December 10, 2026 kick-off webinar is now past; NIST's public event page says a recording will be made available and that virtual working sessions are planned. No recording or session output was verified in this wave. Sources: https://csrc.nist.gov/pubs/ir/8546/2pd and https://www.nist.gov/news-events/events/2026/12/nist-csf-20-semiconductor-manufacturing-profile-kick-webinar .
+- **[ANALOGY / NOT EVIDENCE]** Diamond Floor / Diamond Ceiling remain architectural names and analogies. Diamond material properties, hydrogen spectra, molecular energy levels, and successful software tests do not establish a shared physical law or the architecture's correctness.
+
+### Assumptions and scope
+
+- GitHub PR metadata, workflow-run records, combined status, and compare results returned during this 2026-12-14 audit are authoritative for the repository state at retrieval time.
+- CI success is attributed only to the exact head SHA above. The six workflow runs are not treated as proof of all tests outside their configured job scope.
+- H2 published values are transcribed from the APS publication record/abstract; no independent reconstruction of the 15+45 transition network or covariance matrix was performed.
+- The distributed-systems article is recorded as a claim requiring scrutiny; its publication alone does not overturn FLP.
+- This wave performed read-only repository inspection and literature review, followed by this research-log append. No application code, CI configuration, branch base, DNS, live server, production system, or external actuator was changed.
+
+### Results
+
+1. Current PR-head CI is green for six named workflows; both returned Vercel contexts are SUCCESS.
+2. Integration divergence is now 56 ahead / 416 behind, with main head and merge base recorded above. The integration audit remains incomplete.
+3. Canonicalization correction remains present and its dedicated fixture is covered by current-head Research reference CI. No broader claim than the declared restricted profile is made.
+4. H2 is a strong independent measured reference, but the immediate implementation target should be an auditable reconstruction of the experimental energy-level network and uncertainty propagation before attempting a first-principles two-electron solver.
+5. A 2026 consensus paper presents a non-mainstream claim about asynchrony and FLP. It merits adversarial proof review and executable model checking; no conclusion is adopted from its abstract.
+6. NIST IR 8546 2PD provides current sector-specific control cybersecurity context. Its webinar has occurred, while comments remain open to 2027-03-04. No plant-specific control validation follows from this guidance.
+
+### Failures, blockers, and unknowns
+
+- **BLOCKER:** 416 commits behind main; no file-by-file compatibility/conflict audit or safe integration plan has been completed.
+- **UNKNOWN:** Cloudflare Worker current-head check and build logs were not returned in this wave. Do not infer PASS or FAIL from absence.
+- **UNKNOWN:** no independently reconstructed H2 network/covariance dataset, no parameter-free H2 calculation, and no external independent implementation comparison.
+- **DISPUTED:** the 2026 “Consensus in asynchrony” paper's claims have not been independently validated against FLP's formal model.
+- **UNKNOWN:** no physical energy peg, traceable industrial measurement, distributed consensus implementation/proof, read-only plant replay, physical Floor identity, or Ceiling derivation.
+- **NOT A FAILURE:** no merge, rebase, deployment, DNS/live-server change, production promotion, NIST comment, or actuator operation was attempted; these are explicit scope constraints.
+
+### Commit and CI references
+
+- PR head before this log append: `ffecfb4efb78deba3e7a92b811221dacdd1ff656`.
+- Current-head Research reference tests: run `47832636325`.
+- Current-head Iris/Trinity: `47832636302`.
+- Current-head Iris authorize: `47832636313`.
+- Current-head Symplectic invariants: `47832636329`.
+- Current-head Static i18n: `47832636552`.
+- Current-head Elite CI: `47832636591`.
+- Current main head: `078222f5e8cafe0eecaeefb64bce62741a892a9e`.
+- Merge base: `2e74c7790cc5af801e7324cfba7f1ac12b84fd5b`.
+- The log append commit is recorded by the GitHub update result after this entry is written.
+
+### Next falsifiable questions
+
+**Physics / computation:** Can an independently constructed weighted energy-level network from the 15 new para-H2 transition measurements plus the 45 historical intervals reproduce the published ionization and dissociation energies, including their stated uncertainty, when the exact level conventions, input uncertainties, and covariance assumptions are made explicit and no target output is fitted independently?
+
+**Distributed systems:** Under the exact event/synchronization and failure assumptions claimed by “Consensus in asynchrony,” can an executable state-machine model satisfy agreement, validity, integrity, and termination for every admissible one-crash execution—or can a finite counterexample be produced? This test must first encode the paper's definitions exactly and compare them with FLP's asynchronous model rather than silently changing assumptions.
+
+### Exact next actions
+
+1. Retrieve the H2 paper's full tables and supplementary material; create a versioned, source-linked manifest of all 60 transition/interval inputs, uncertainty values, correlations, reference levels, and units.
+2. Implement the H2 weighted network reconstruction as a separate module. Test rank, gauge/reference fixing, residuals, conditioning, covariance propagation, and leave-one-transition-out sensitivity. Compare outputs with the paper's reported energies and uncertainty.
+3. Obtain and review the full “Consensus in asynchrony” paper. Translate its definitions and algorithm into a small executable state machine; model-check safety and termination under precisely its stated assumptions, then document any mismatch with FLP's model.
+4. Expand canonical seed generation to include integer-index-like keys at nested depths and malformed Unicode/duplicate-key boundary cases. Preserve the profile's explicit non-JCS status and rerun all four Python/Node combinations.
+5. Perform a non-mutating 416-commit main-branch audit: classify each changed path as independent, superseded, overlapping, security-sensitive, or unknown; produce a conflict plan without rebasing.
+6. Retrieve current Cloudflare Worker check/build records and decoded job logs; make no integration changes until a reproducible root cause is identified.
+7. For energy and control, do not proceed beyond test specifications until a real measurand, authorized dataset, calibrated instruments, uncertainty budget, baseline, hazard boundary, and disabled-actuator shadow-mode design exist.
+
+**Disposition:** **CURRENT-HEAD SIX-WORKFLOW CI PASS; CANONICALIZATION FIX PRESENT; H2 EXPERIMENTAL NETWORK REPRODUCTION NOT IMPLEMENTED; 2026 ASYNCHRONY PAPER FLAGGED DISPUTED / REQUIRES FORMAL REVIEW; NIST IR 8546 2PD COMMENT WINDOW OPEN THROUGH 2027-03-04; BRANCH DIVERGENCE 56/416; CLOUDFLARE WORKER STATUS UNKNOWN; DIAMOND CEILING, PHYSICAL ENERGY PEG, DISTRIBUTED CONSENSUS, AND REAL-WORLD CONTROL VALIDATION NOT ESTABLISHED.**
+
+**Safety boundary:** no merge, rebase, deployment, DNS change, live-server change, production promotion, NIST submission, secret provisioning, or external actuator write was performed.
