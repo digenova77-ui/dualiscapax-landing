@@ -592,3 +592,77 @@ Do not rewrite earlier conclusions to make a new result look inevitable. Append 
 **Disposition:** **CURRENT-HEAD SIX-WORKFLOW CI PASS; CANONICALIZATION FIX PRESENT; H2 EXPERIMENTAL NETWORK REPRODUCTION NOT IMPLEMENTED; 2026 ASYNCHRONY PAPER FLAGGED DISPUTED / REQUIRES FORMAL REVIEW; NIST IR 8546 2PD COMMENT WINDOW OPEN THROUGH 2027-03-04; BRANCH DIVERGENCE 56/416; CLOUDFLARE WORKER STATUS UNKNOWN; DIAMOND CEILING, PHYSICAL ENERGY PEG, DISTRIBUTED CONSENSUS, AND REAL-WORLD CONTROL VALIDATION NOT ESTABLISHED.**
 
 **Safety boundary:** no merge, rebase, deployment, DNS change, live-server change, production promotion, NIST submission, secret provisioning, or external actuator write was performed.
+
+
+## Wave 16 — 2026-12-21 — current-head audit, H2 network specification, consensus claim triage
+
+### Evidence labels
+
+- **[REPOSITORY-OBSERVED]** GitHub PR #109 is OPEN, DRAFT, UNMERGED. Its head is `6edf767616d183798406e955ba06a38dc7dc7251`; base is `main` at `078222f5e8cafe0eecaeefb64bce62741a892a9e`. The PR reports 57 commits, 16 changed files, 6,997 additions, and no deletions. No submitted reviews or inline review threads were returned.
+- **[CI-OBSERVED]** Six pull_request workflow runs for exact head `6edf767616d183798406e955ba06a38dc7dc7251` completed with conclusion SUCCESS: Static i18n validation run 49300310353; Research reference tests 49300310398; Iris authorize CI 49300310286; Iris and Trinity test gauntlet 49300310694; Symplectic Invariant Tests 49300310479; Elite CI 49300310417. Both Vercel commit status contexts are SUCCESS. A separate push-event run for the explicitly retired Pinata gateway workflow, 49300299559, failed; it is not a research-test failure and must not be re-enabled merely to make the dashboard green.
+- **[REPOSITORY-OBSERVED]** The compare endpoint reports 57 commits ahead and 416 behind, status DIVERGED, merge base `2e74c7790cc5af801e7324cfba7f1ac12b84fd5b`. The changed PR file set is entirely additive relative to that merge base: workbench, research plan/log, Python and Node verifiers/tests, fixtures and research workflow. This does not replace the required path-by-path integration audit against current main.
+- **[UNKNOWN]** No current Cloudflare Worker check or decoded Worker build log was returned. The Worker status is UNKNOWN, not PASS and not a newly confirmed FAIL.
+- **[MEASURED / PUBLISHED]** Doran et al., Physical Review X, DOI 10.1103/42c4-pc1s, report 15 new para-H2 transition-frequency measurements combined with 45 historical para-/ortho-H2 energy intervals. Reported values: para-H2 ionization energy 124417.4911573(58) cm^-1 and N=0 dissociation energy 36118.0696646(58) cm^-1. The paper reports typical global-fit residuals within 1.5 sigma, with an identified historical X(0,0)-GK(1,2) interval residual around -2 MHz. The open ETH repository record exposes the published PDF. Sources: https://doi.org/10.1103/42c4-pc1s ; https://www.research-collection.ethz.ch/items/59d18bfb-9cfc-4f0e-82a3-87d1a9360630 ; APS abstract https://journals.aps.org/prx/abstract/10.1103/42c4-pc1s
+- **[DERIVED / NOT YET REPRODUCED]** The H2 global analysis is naturally represented as a weighted graph/linear inverse problem: measured transition intervals constrain differences between term energies; one reference-energy gauge must be fixed per connected component. A valid independent reconstruction needs the full input table, exact state labels, uncertainty/correlation assumptions, design-matrix rank, residuals, covariance and leverage/leave-one-out analysis. The two reported target energies must not be inserted as fitted observations when testing reproduction of those same targets.
+- **[DISPUTED CLAIM / MODEL REVIEW REQUIRED]** Klianev's 2026 “Consensus in asynchrony” claims event-based synchronization yields deterministic fault-tolerant vector agreement under asynchrony. The published abstract is not a proof review. Its preprint text explicitly invokes an atomic-broadcast assumption; this must be reconciled with the exact communication/failure model in FLP before describing the work as a counterexample. A second “strictly formal” article appeared July 22, 2026 and states that it extends the formal framework; it is also a claim to inspect, not an established reversal of FLP. Sources: https://doi.org/10.1080/17445760.2026.2621249 ; https://arxiv.org/abs/2601.16460 ; https://doi.org/10.1080/17445760.2026.2694348 ; FLP-model discussion in the author's preprint https://arxiv.org/pdf/2601.16460
+- **[ESTABLISHED SPECIFICATION]** RFC 8785 defines JCS using I-JSON constraints, recursive property sorting by UTF-16 code-unit order and ECMAScript primitive serialization. The DualisCapax seed profile remains deliberately restricted and is NOT RFC 8785/JCS. Its direct-member Node writer addresses the integer-index enumeration pitfall for its own declared ASCII-key profile; it must not be marketed as JCS conformance. Source: https://www.rfc-editor.org/rfc/rfc8785.html
+- **[METROLOGY / ESTABLISHED GUIDANCE]** NIST states traceability is a property of a measurement result, supported by an unbroken documented calibration chain in which each link contributes to uncertainty; calibration of an instrument alone is insufficient. No physical DualisCapax energy measurement or traceability chain exists. Source: https://www.nist.gov/metrology/metrological-traceability
+- **[CONTROL / CURRENT DRAFT]** NIST IR 8546 Second Public Draft, published 2026-12-02, is a voluntary risk-based CSF 2.0 semiconductor-manufacturing profile, open for comments through 2027-03-04. It supplements rather than replaces existing standards and organizational practice. It is cybersecurity guidance, not a plant safety case or validation of a DualisCapax controller. Source: https://csrc.nist.gov/pubs/ir/8546/2pd
+- **[COMPUTATION / EXISTING VERIFIED BASELINE]** The current branch still contains the direct-member canonical serializer and object-key-order known-answer fixture documented in Wave 13. The exact-head Research reference workflow above passed. No new H2 network solver, consensus model checker, physical meter integration or controller implementation was added in this wave.
+- **[MATHEMATICAL UNKNOWN]** No parameter-free structure-preserving map or shared invariant has been established between atomic/molecular physics, Earth's interior, solar-system dynamics and the DualisCapax model. The tuple (state, rules, interactions, observables, invariants, limits) remains a useful software schema, not a unifying physical law.
+- **[ENERGY UNKNOWN]** No physical measurand, calibrated instrument chain, traceable data set, uncertainty budget, or assigned eFuse energy peg E exists. Synthetic integration remains a software test only.
+- **[REAL-WORLD CONTROL UNKNOWN]** No identified plant, calibrated sensor set, hazard analysis, independent safety boundary, baseline or recorded-data shadow-mode trial exists. No actuator or external system was connected or operated.
+
+### Assumptions and scope
+
+1. GitHub Actions conclusions are attributed only to the exact PR head and event listed above. The failed retired Pinata push workflow is kept separate from the six successful pull_request workflows.
+2. H2 values are transcribed from the APS published abstract. No full table transcription, independent least-squares reconstruction, covariance reproduction or first-principles H2 calculation was performed in this wave.
+3. The consensus papers are treated as claims requiring formal model extraction and adversarial verification. Atomic broadcast, reliable broadcast, synchrony, failure detectors, randomized termination, and vector agreement must not be conflated.
+4. NIST IR 8546 2PD is voluntary cybersecurity guidance. It is not evidence of physical safety or operational fitness.
+5. This wave performed read-only repository/literature inspection and appended this log. No source implementation, workflow, PR base, branch topology, DNS, server, production system, or external actuator was changed.
+
+### Results and failures
+
+1. **PASS:** six current-head pull_request workflows and both Vercel contexts succeeded.
+2. **SEPARATE FAILURE:** retired Pinata gateway workflow failed with no jobs. Keep retired; do not re-enable.
+3. **BLOCKED:** branch remains 57 ahead / 416 behind. No merge-base integration audit or conflict classification was completed.
+4. **UNKNOWN:** current Cloudflare Worker status and logs not returned.
+5. **RESEARCH PRIORITY REFINED:** implement the H2 experimental network reconstruction before a first-principles two-electron solver. First reproduce the published inverse problem and uncertainty model from the source data.
+6. **CONSENSUS TRIAGE REFINED:** the 2026 claims explicitly require examination of their atomic-broadcast and event-synchronization assumptions. Do not state that FLP has been overturned.
+7. **NO NEW IMPLEMENTATION:** no H2 solver or distributed consensus implementation was committed in this wave.
+
+### Commit and CI references
+
+- Exact PR head reviewed: `6edf767616d183798406e955ba06a38dc7dc7251`.
+- Current branch log blob before this append: `3c4a7594a40e71d901b3c18d82f3013e18340797`.
+- PR #109: https://github.com/digenova77-ui/dualiscapax-landing/pull/109
+- Research CI run: `49300310398`.
+- Iris authorize: `49300310286`.
+- Iris/Trinity: `49300310694`.
+- Symplectic: `49300310479`.
+- Static i18n: `49300310353`.
+- Elite CI: `49300310417`.
+- Retired Pinata push failure: `49300299559`.
+- Main head: `078222f5e8cafe0eecaeefb64bce62741a892a9e`.
+- Merge base: `2e74c7790cc5af801e7324cfba7f1ac12b84fd5b`.
+- The append commit SHA and resulting blob SHA are reported by the GitHub update operation and must be verified by read-back.
+
+### Next falsifiable questions
+
+**Physics / mathematics / computation:** Can an independently transcribed, source-linked data set of the 15 new and 45 historical H2 intervals, with all stated uncertainties and correlations, reproduce the published level network and both reported energies through a weighted least-squares solution with a declared gauge, full-rank design matrix, residual diagnostics and propagated covariance—without using either reported target energy as an input observation?
+
+**Distributed systems:** When the 2026 “Consensus in asynchrony” algorithm is encoded exactly, including its atomic-broadcast/event-delivery assumptions, does a formal state-machine model satisfy agreement, validity, integrity and termination under every admissible one-crash schedule? If the required broadcast primitive itself assumes the disputed coordination property, record that dependency rather than calling it a counterexample to FLP.
+
+### Exact next actions
+
+1. Download the open-access ETH published H2 PDF and supplementary data; transcribe all 60 intervals into a versioned CSV/JSON manifest with source page/table, state labels, units, uncertainty, correlation notes and provenance hash.
+2. Implement an independent weighted least-squares network module. Test graph connectivity, gauge fixing, matrix rank/conditioning, residuals, covariance, standardized residuals, leverage and leave-one-edge-out stability. Compare to published outputs only after the input reconstruction is frozen.
+3. Obtain the full texts and supplementary material for both Klianev consensus papers. Extract the exact process, channel, atomic/reliable broadcast, event, crash, agreement and termination definitions; create an executable small-state model and adversarial schedule tests. Keep conclusions conditional on the encoded model.
+4. Extend canonicalization property-based tests to nested integer-index keys, Unicode ordering boundaries, duplicate keys and malformed scalar sequences; preserve the explicit non-JCS boundary.
+5. Perform a non-mutating audit of all 416 commits behind main, classifying paths as independent, superseded, overlapping, security-sensitive or unknown. Do not rebase or change the PR base.
+6. Retrieve current Cloudflare Worker check and job logs. Do not change configuration before a reproducible root cause is known.
+7. Keep energy/control work at specification stage until authorized measured data, calibration chain, uncertainty budget, hazard analysis, baseline and disabled-actuator shadow-mode plan exist.
+
+**Disposition:** **SIX CURRENT-HEAD PR WORKFLOWS PASS; VERCEL CONTEXTS PASS; RETIRED PINATA WORKFLOW FAILS SEPARATELY; H2 NETWORK RECONSTRUCTION NOT IMPLEMENTED; CONSENSUS CLAIMS DISPUTED / MODEL ASSUMPTIONS NEED EXTRACTION; NIST IR 8546 2PD COMMENT DEADLINE 2027-03-04; BRANCH 57 AHEAD / 416 BEHIND; CLOUDFLARE STATUS UNKNOWN; DIAMOND CEILING, PHYSICAL ENERGY PEG, DISTRIBUTED CONSENSUS AND REAL-WORLD CONTROL VALIDATION NOT ESTABLISHED.**
+
+**Safety boundary:** no merge, rebase, deployment, DNS/live-server change, production promotion, external system connection or actuator write was performed.
