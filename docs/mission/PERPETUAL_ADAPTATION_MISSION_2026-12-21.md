@@ -161,3 +161,44 @@ The mission is not complete until evidence establishes all of the following:
 **No existing workflow is deleted or reactivated by this document. No token is requested or changed. No website is deployed. No production lock is removed. No evidence grade is promoted by this plan.**
 
 The Four remain the law. The swarm is the adaptive machinery. Perpetuality is the demonstrated ability to absorb, preserve, examine, adapt, recover, and continue.
+
+
+---
+
+## Read-only integration trace — 2026-12-21
+
+**Examination type:** repository-source and available workflow-run inspection.  
+**Mutation scope:** documentation only; no workflow, runtime, credential, storage, or production state changed.
+
+### Observations
+
+1. **Swarm execution remains bounded to internal work.** The six-hour workflow sets `LIVE_ACTUATORS=false` and `DUALIS_TARGET=STUB`, explicitly refuses a lander publish, runs the swarm runner/sentry/sector agents, and commits epoch ledgers. The core and seal lanes refill cues and can dispatch follow-on runs, but also set actuators false and do not publish. The factory tick runs a STUB mesh guard and records a receipt; it does not absorb the Factory Bulletin Board or build the website.
+
+2. **DCCP evidence is not the mission-level communication path.** The repository's `handshake/FRONT-INTERFACE.md` describes a .com-to-.ai WebAuthn/API hand-off. It explicitly records that the live .ai server was not changed and that the telemetry wire was NOT LIVE when documented. This is a protocol/interface specification, not evidence of native DCCP messaging among participating systems.
+
+3. **Bulletin Board bridge not located in this repository at the expected paths.** Read attempts for `.github/workflows/bulletin-handoff.yml`, `read_bulletin_board.py`, and `scripts/read_bulletin_board.py` returned NOT_FOUND. Repository searches for `bulletin-handoff`, `read_bulletin_board`, and `Google Drive bulletin` did not surface an implementation. This is a bounded repository finding only; it does not establish that the bridge is absent from another repository, local drive, or external runtime.
+
+4. **SYNC implementation not established.** Repository searches for `SYNC canonical state`, `sync_state`, and `canonical_state` did not identify an end-to-end reconciliation service or live acknowledgement receipts. Search results included unrelated uses of the word "sync". No claim is made that SYNC does not exist outside this repository.
+
+5. **Workflow-run evidence is insufficient to grade the swarm schedule.** A commit-scoped scheduled-run query for the latest mission-plan commit returned no runs. A query against the older baseline commit returned scheduled "Residual Pulse" runs, including successful runs, plus older startup failures for an unidentified workflow ID. The returned run evidence did not establish execution of `swarm_six_hour.yml`, the core/seal lanes, or `factory_workers.yml`. This query is not a repository-wide workflow-run inventory and cannot prove that no such runs exist.
+
+### Current integration gap map
+
+| Handoff | Evidence located | Grade |
+|---|---|---|
+| Local Drive → Factory Bulletin Board | No watcher/bridge inspected; assigned custody remains an architectural declaration | UNKNOWN |
+| Factory Bulletin Board → DCCP | No live board-to-DCCP message or acknowledgement inspected | UNKNOWN |
+| DCCP → SYNC | Existing DCCP document is a separate WebAuthn/API hand-off; native system messaging not demonstrated | NOT ESTABLISHED |
+| SYNC → Swarms | No canonical reconciliation receipt or dispatch binding inspected | UNKNOWN |
+| Swarms → website candidate | Existing swarm jobs write internal ledgers; no website adaptation step in inspected workflows | NOT IMPLEMENTED IN INSPECTED WORKFLOWS |
+| Candidate → verification | Adversarial/internal checks exist; website artifact/browser verification in the swarm path not demonstrated | NOT ESTABLISHED |
+| Verification → authorized publication | Separate gated Cloudflare rail exists; swarm path explicitly refuses publication | BLOCKED BY CURRENT AUTHORITY/IMPLEMENTATION |
+| Publication → persistence/recovery | No end-to-end served-artifact receipt and recovery test inspected | UNKNOWN |
+
+### Next smallest examination
+
+Do not reactivate or rewrite workflows yet. First identify the actual canonical Factory Bulletin Board location and the repository or local runtime containing its reader/watcher; retrieve its source and latest receipts. Then locate the DCCP and SYNC implementations by their actual deployment identity, not by assumed filenames. Only after those source identities are reconciled should the swarm dispatch and website-candidate edges be traced.
+
+**Result:** the immediate blocker is not merely a missing Cloudflare token. The inspected GitHub swarm workflows have no demonstrated input bridge from the shared board and no demonstrated website candidate/release loop. The next repair target is the existing absorption-to-dispatch connection, not a new website project or a new swarm.
+
+**No implementation status is promoted.** `PERPETUAL_OPERATION = NOT VERIFIED`; `AUTONOMOUS_PUBLICATION = NOT ENABLED`; `PROOF_LANDED = FALSE`.
