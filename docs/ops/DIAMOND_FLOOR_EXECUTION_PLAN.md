@@ -61,3 +61,19 @@ Required direction: authenticate at a valid RP origin, verify the assertion serv
 8. Request explicit release approval only after staging verification.
 
 Completion means tested behavior with reproducible evidence, not merely files or submitted prompts.
+
+---
+
+## 2026-12-21 mission addendum — perpetual adaptation and swarms
+
+The existing Diamond-Floor plan is retained as historical engineering context. Its per-release human-operated workflow is not the target operating model for the DualisCapax mission.
+
+The governing mission update is recorded in [Perpetual Adaptation Mission — 2026-12-21](../mission/PERPETUAL_ADAPTATION_MISSION_2026-12-21.md).
+
+The target is one persistent adaptive information system: user-assigned Local Drive as the custody boundary; Factory Bulletin Board as the absorption/coordination surface; DCCP for native system communication; SYNC for canonical-state reconciliation; and existing swarm machinery for continuous, evidence-bounded adaptation and recovery. GitHub and hosting providers are replaceable project adapters, not universal foundations.
+
+This addendum does not claim that Local Drive absorption, live bulletin synchronization, DCCP, end-to-end SYNC, autonomous website repair, or provider-independent publication are operational. The existing swarm workflow definitions were inspected in source; their current run health and end-to-end effects remain unverified.
+
+The existing production-go lock is not silently removed. The target operating model is standing bounded authorization so routine in-scope work does not require recurring human operation. Enabling any production actuator requires a separately recorded authorization-envelope transition. Until then, swarms may absorb, propose, build candidates, test, preserve, and report, but must not publish beyond existing authority.
+
+No production deployment, token change, DNS mutation, or workflow reactivation is authorized by this documentation update.
