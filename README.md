@@ -1,36 +1,9 @@
 # DualisCapax
 
-[![Pages deploy](https://github.com/digenova77-ui/dualiscapax-landing/actions/workflows/pages-deploy.yml/badge.svg)](https://github.com/digenova77-ui/dualiscapax-landing/actions/workflows/pages-deploy.yml)
-
-### Trinity-governed computing
-
-[Website](https://dualiscapax.ai) · [GitHub repository](https://github.com/digenova77-ui/dualiscapax-landing)
-
-> **TRINITY. One law. Simple. Binding. Universal.**
-
-**Trinity is the sole authorization authority.** No agent, workflow, service, deployment rail, or model may create a parallel authority or bypass the governing decision.
-
-Missing, invalid, stale, or mismatched authorization evidence means **DENY**. No implicit grants. No success claims without verifiable evidence. Fail closed.
-
-## Unity Seal (UNITY_SEAL_v1)
-
-Canonical measure. Empty center, Mirror ∈ {0,1}, exempt=false∀, same toll, fail-closed.
-
-Read-only verification (no-store):
-
-- https://dualiscapax.ai/seal
-- https://dualiscapax.ai/unity/status
-
-Expected unity_hash: d95aa793e6bc330710ea6b9acab1ce6ed127c2c89c21715adba5a15e2e5fda41
-
-Match reports PASS; drift or error reports DRIFT or 503.
-
-## Edge surface
-
-- `/law` and `/trinity` — law report
-- `/seal` and `/unity/status` — seal verification
-
-All other paths fall through to Pages assets. No maps. No external bridges. No decorative routes.
+Live site: https://dualiscapax.com — Law-first front door, doors, HUD,
+newsroom, library, film. Production deploys by declared Bullseye promotion
+with checker receipts; this repo is source history, not the deploy rail.
+Every claim graded. Proof not landed. No flow.
 
 ## Enforcement contract
 
