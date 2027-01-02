@@ -14,6 +14,8 @@ Vultr API / existing VM
 
 The workflow is `.github/workflows/vultr-control-plane.yml`.
 
+The trust-zone, sandbox-isolation, storage-class, retention, and relay-role model is defined in [`docs/architecture/SANDBOX-STORAGE-BOUNDARIES.md`](../architecture/SANDBOX-STORAGE-BOUNDARIES.md). That document is normative for new connectors, daemons, memory stores, and deployment rails.
+
 ## What it can do
 
 - Query Vultr account, instance, region, SSH-key, firewall, and DNS-domain metadata.
@@ -27,6 +29,8 @@ The workflow is `.github/workflows/vultr-control-plane.yml`.
 ## What it cannot do
 
 The workflow has no provisioning, deployment, DNS mutation, firewall mutation, SSH-key mutation, billing, deletion, wallet signing, or token-transfer job. This is deliberate. The first circuit proves identity, reachability, and current state before a mutation rail exists.
+
+The GitHub runner and Vultr host are disposable execution substrates, not identity authorities or durable memory stores. The sandbox remains the primary policy boundary; every data crossing must be explicit, allowlisted, minimally scoped, and revocable.
 
 ## Required GitHub environment secrets
 
