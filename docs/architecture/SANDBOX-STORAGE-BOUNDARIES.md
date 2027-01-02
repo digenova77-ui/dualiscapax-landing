@@ -80,6 +80,8 @@ Infrastructure continuity is therefore optional. Identity continuity is provided
 
 A zone boundary is a control requirement, not a claim that a host is inherently trustworthy. Every crossing must be explicit, authenticated, allowlisted, logged, and revocable.
 
+The implementation-neutral verification contract for those crossings is [`RELAY-GATEWAY-VERIFICATION-PROTOCOL.md`](RELAY-GATEWAY-VERIFICATION-PROTOCOL.md). It governs payload schemas, field allowlists, destination binding, replay protection, response minimization, and fail-closed behavior.
+
 ## Storage classes
 
 ### S0 — Ephemeral process state
