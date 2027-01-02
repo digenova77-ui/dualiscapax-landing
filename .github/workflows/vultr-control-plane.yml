@@ -5,6 +5,9 @@ name: DualisCapax Vultr Control Plane
 # change firewalls, modify SSH keys, bill, delete, or sign wallet/token transactions.
 
 on:
+  schedule:
+    # Daily at 06:00 UTC. Scheduled runs use the same read-only both-region inventory path.
+    - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       operation:
@@ -35,7 +38,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dualiscapax-vultr-readonly-${{ inputs.region_scope }}-${{ inputs.target_ip }}
+  group: dualiscapax-vultr-readonly-${{ inputs.region_scope || 'both' }}-${{ inputs.target_ip || 'scheduled' }}
   cancel-in-progress: false
 
 env:
@@ -47,10 +50,13 @@ jobs:
     runs-on: ubuntu-latest
     environment: vultr-readonly
     steps:
+      - name: Check out health parser
+        uses: actions/checkout@v4
+
       - name: Validate target input
         env:
-          TARGET_IP: ${{ inputs.target_ip }}
-          REGION_SCOPE: ${{ inputs.region_scope }}
+          TARGET_IP: ${{ inputs.target_ip || '0.0.0.0' }}
+          REGION_SCOPE: ${{ inputs.region_scope || 'both' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -62,8 +68,8 @@ jobs:
       - name: Query Vultr metadata
         env:
           VULTR_API_KEY: ${{ secrets.VULTR_API_KEY }}
-          TARGET_IP: ${{ inputs.target_ip }}
-          REGION_SCOPE: ${{ inputs.region_scope }}
+          TARGET_IP: ${{ inputs.target_ip || '0.0.0.0' }}
+          REGION_SCOPE: ${{ inputs.region_scope || 'both' }}
         run: |
           set -euo pipefail
           test -n "$VULTR_API_KEY" || { echo "::error::VULTR_API_KEY is not configured"; exit 1; }
@@ -92,7 +98,7 @@ jobs:
             overall=DEGRADED
           fi
           echo "vultr_api_connection=ok"
-          echo "inventory_scope=${{ inputs.region_scope }}"
+          echo "inventory_scope=${{ inputs.region_scope || 'both' }}"
           echo "instances_in_scope=$total"
           echo "instances_healthy=$healthy"
           echo "overall_health=$overall"
@@ -109,7 +115,7 @@ jobs:
       - name: Notify on degraded Vultr instances
         env:
           DCLM_ALERT_WEBHOOK_URL: ${{ secrets.DCLM_ALERT_WEBHOOK_URL }}
-          REGION_SCOPE: ${{ inputs.region_scope }}
+          REGION_SCOPE: ${{ inputs.region_scope || 'both' }}
         run: python3 scripts/check_vultr_health.py out/inventory.json
 
   ssh_verify:
