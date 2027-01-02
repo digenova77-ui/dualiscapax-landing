@@ -26,6 +26,48 @@ User-authorized Unity ID / sandbox identity
 
 The sandbox is the primary policy boundary. GitHub runners and Vultr instances are replaceable execution substrates. They are not the source of identity, the owner of durable memory, or a personhood landlord.
 
+## Infrastructure and relay demotion rules
+
+Corporate servers, cloud instances, CI runners, CDNs, databases, and connector providers are **substrates**, not identity principals. Their authority is delegated downward from the sandbox and may be withdrawn without changing the sandbox identity or its verified provenance.
+
+| Layer | Authority | Allowed role | Demotion trigger | Result |
+|---|---|---|---|---|
+| **Sandbox identity** | Root policy and consent boundary | Decide identity, consent, provenance, scope, retention, and revocation | Compromised identity material or invalid policy state | Freeze crossings; require re-verification or recovery |
+| **Sandbox runtime** | Delegated execution authority | Verify manifests, enforce Law Floor, stage minimal requests, hold encrypted authorized state | Policy violation, escape attempt, unsafe host, or failed attestation | Stop execution; preserve only bounded evidence |
+| **Relay gateway** | Narrow transport authority | Forward allowlisted requests and return bounded responses | Scope mismatch, unexpected payload, authentication failure, or destination drift | Reject request; no retry to an unapproved destination |
+| **CI runner** | Ephemeral task authority | Build, test, inventory, and emit short-lived evidence | Secret exposure, log leakage, unexpected write, or runner compromise | Revoke job credentials; discard workspace; quarantine evidence |
+| **Vultr/cloud host** | Host-local operational authority | Serve an approved artifact, run a bounded probe, or provide optional compute | Health degradation, drift, loss of access, provider change, or policy mismatch | Remove from rotation; preserve identity outside host; replace or rebuild |
+| **Corporate vendor** | Contractual/service authority only | Provide an API, storage, compute, or delivery function within contract scope | Excess collection, opaque mutation, unavailable deletion, or terms/policy conflict | Disable connector; revoke credentials; export only permitted evidence |
+
+### Non-negotiable demotion rules
+
+1. A server may execute a signed or approved artifact but may not redefine the identity that authorized it.
+2. A relay may transport an allowlisted request but may not expand its fields, destination, retention, or purpose.
+3. A host may hold S0 or explicitly scoped S1 state; S2 identity/provenance records remain under sandbox-controlled custody, and S3 secrets remain offline or in approved secret custody.
+4. A runner must be disposable. No durable identity, private seed, unrestricted user dataset, or hidden memory may depend on its filesystem.
+5. If a substrate becomes unavailable, the sandbox identity and S2 provenance must remain intelligible and recoverable without that substrate.
+6. If a substrate becomes untrusted, stop sending new data first, revoke its credentials second, and investigate or delete its bounded state third.
+7. No failover may silently broaden consent, move data to an unapproved region, or convert a read-only relay into a mutation rail.
+8. A replacement host inherits only the minimum declared role after fresh authorization, health checks, and boundary review.
+
+### Fail-closed transition
+
+```text
+boundary ambiguity or substrate failure
+        ↓
+stop new crossings
+        ↓
+revoke or quarantine credentials
+        ↓
+retain only bounded audit evidence
+        ↓
+re-verify identity, consent, destination, and host
+        ↓
+replace, restore, or remain offline
+```
+
+Infrastructure continuity is therefore optional. Identity continuity is provided by sandbox-controlled policy and provenance, not by keeping a particular corporate server alive.
+
 ## Trust zones
 
 | Zone | Role | May hold | Must not hold |
